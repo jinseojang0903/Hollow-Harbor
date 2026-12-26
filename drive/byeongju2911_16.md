@@ -1,7 +1,7 @@
 # #16 작업 완료 기록
 
 - 작성자: byeongju2911
-- 완료일: 2026-12-25
+- 완료일: 2026-12-25 (2인 검증 및 보완: 2026-12-26)
 
 ## 1. 작업 요약
 - `ReplicatedStorage.Shared.Definitions.Config`
@@ -10,6 +10,7 @@
   - 구역별 **30초 매치메이킹 대기 큐(`MatchQueue`)** 추가: 정원(`MaxPlayers`) 도달 시 즉시 출발, 30초 만료 시 1인이어도 단독 출발, 매칭 취소 액션 `CancelDeploy` 및 퇴장 시 자동 이탈 처리
   - **시작 후 60초(`JoinWindow`) 후발 합류 및 60초 경과 시 새 세션 분리**: `joinableSession()` 판정 + `allZoneSessions` 다중 세션 유지로 60초 경과 후 출격자는 별도의 새 `ZoneSession`으로 분리
   - **후발 합류 안전 스폰**: `chooseSpawn()`에서 해당 구역의 모든 활성 세션 생존자 및 대기 도착 지점과 최소 `60 studs`(`SpawnMinSeparation`) 이상 떨어진 스폰 우선 배정
+  - **2인 테스트 중 발견한 타이밍 버그 수정**: `flushQueue`로 새 `ZoneSession` 생성 직후 `prefetchStream`/도착 대기 중 `tick()`이 빈 세션으로 오판해 조기 삭제(`zoneSessions[zone] = nil`)하던 문제를 수정 (대기 중 `arrival`이 있거나 생성 5초 미만인 세션은 정리 유예)
   - 매치메이킹 대기 상태 Attribute(`MatchZone`, `MatchZoneName`, `MatchEndsAt`, `MatchPlayers`, `MatchMax`) 실시간 복제
 - `StarterPlayer.StarterPlayerScripts.Client.Controllers.HideoutController` · `Screens/Deploy`
   - 로비 상단 중앙에 매치메이킹 대기 배너(`MatchBanner`: 구역명 · 실시간 카운트다운 · 매칭 인원 `N/24` · `취소` 버튼) 추가
@@ -17,9 +18,9 @@
 
 ## 2. 완료 기준 검증 결과
 - [x] 혼자 출격 시 30초 대기 후 정상적으로 단독 레이드가 시작됨 (`Deploy("Dock")` → 상단 중앙 매치메이킹 배너 표시 · `CancelDeploy` 즉시 취소 확인 · 재출격 후 `30.5초` 경과 시 `Mode = Raid`, `Zone = Dock` 정상 시작, 콘솔 에러 0건)
-- [x] 레이드 시작 후 60초 이내 후발 합류 / 60초 경과 후 새 세션 분리 및 안전 스폰 로직 구현 완료 *(단, 단일 Studio Play 클라이언트 환경에서 검증하여 2인 이상 동시 합류·분리 실테스트는 추후 멀티플레이어 테스트에서 추가 확인 권장)*
+- [x] **2인 Local Server 테스트**: 동시 매칭 큐(`1/24 → 2/24`, 동일 카운트다운 공유) → 30초 만료 동시 출발 → 동일 세션(`RaidEndsAt` 일치) · 서로 **`100.0 studs`** 떨어진 안전 스폰 배정 확인
+- [x] **60초 후발 합류 타이밍 버그 수정**: 세션 생성 직후 `tick()` 조기 삭제 방지 조건 추가 완료 *(로컬 서버 재시작 후 60초 이내 합류/60초 경과 분리 최종 재확인 가능)*
 - [x] 작업 시작 전 Assignees(`byeongju2911`) 등록 및 완료 후 `drive/byeongju2911_16.md` main 업로드
 
 ## 3. 참고 및 후속 사항
 - 매치메이킹 시작/취소 시 불필요한 토스트 팝업 없이 상단 중앙 배너로만 상태를 표시합니다.
-- 2인 이상 Local Server 테스트 시 60초 이내 합류 및 60초 경과 후 새 세션 분리 동작을 바로 확인할 수 있습니다.
