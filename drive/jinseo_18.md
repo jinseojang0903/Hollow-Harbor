@@ -58,6 +58,11 @@
   - `Skin_default`, `Skin_skin_pistol_brass`, `Skin_skin_pistol_rust`, `SkinActionBtn` 정상 렌더링.
   - `brass`(장착 중) → `rust`(미리보기, 버튼 `스킨 장착`) → `default`(미리보기, `SA=true` 복원, 버튼 `기본 외형 적용 (해제)`) → `semi_rifle`(`Rifle_03` `skin_rifle_sea`) 모두 `ViewportFrame`에 즉시 반영 확인.
 
+- **자체 리뷰 전수 점검 및 보완 (version 500)**:
+  - **스킨 9종 전체 적용·원본 복원 전수 테스트**: 총기 6종(`pistol`/`semi_rifle`/`pump_shotgun`/`smg` — PBR `SurfaceAppearance`) 및 근접 3종(`crowbar` `SurfaceAppearance`, `fire_axe`/`combat_knife` `TextureID`) 모두 9/9 적용·복원 통과.
+  - **`PlayerDataService._migrateForTest` 정합성 테스트**: 알 수 없는 스킨 키, 미보유·무기 불일치 장착 항목, 음수 `titleTickets` 정리 정상 통과.
+  - **`GunMod` UI 텍스트 잘림 및 정렬 수정**: 좁은 오른쪽 목록(`236px`)에서 `UI.row`의 `96px` 우측 태그 때문에 `"바다 안개 소총"` 제목 폭이 `68px`로 줄어 잘리던 문제를 발견해 상태를 `subtitle`(`희귀 · 장착 중` / `보유` / `N 토큰`)로 통합(`164px` 확보), `[부착물 | 스킨]` 탭 우측 `2px` 어긋남(`rDelta=0`, `gap=4`) 수정 및 토큰 부족 시 버튼 문구(`토큰 부족 · N T`) 개선. 재측정 결과 `GunMod`(5종 총기, `1080×512`)·`Shop` 스킨 탭 모두 텍스트 잘림·오버플로우 **0건** 확인.
+
 ## 4. 저장 및 참고 사항
-- Roblox Cloud에 플레이스 저장 완료 (**version 499**; 실서버 반영을 위해서는 Studio에서 **Publish to Roblox** 필요).
+- Roblox Cloud에 플레이스 저장 완료 (**version 500**; 실서버 반영을 위해서는 Studio에서 **Publish to Roblox** 필요).
 - 향후 아티스트가 제작한 커스텀 PBR `SurfaceAppearance`를 `ReplicatedStorage.Assets.Skins`에 넣고 `WeaponSkins` 항목의 `surfaceAppearance`에 이름만 지정하면 코드 수정 없이 즉시 적용됩니다.
