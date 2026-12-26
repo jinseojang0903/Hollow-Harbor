@@ -37,6 +37,16 @@ jobs:
               const commitSha = context.sha.slice(0, 7);
 
               try {
+                const { data: issue } = await github.rest.issues.get({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: issueNumber,
+                });
+                if (issue.state !== 'open') {
+                  core.info(`Issue #${issueNumber} is already ${issue.state}; skipping.`);
+                  continue;
+                }
+
                 await github.rest.issues.createComment({
                   owner: context.repo.owner,
                   repo: context.repo.repo,
