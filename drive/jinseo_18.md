@@ -63,6 +63,11 @@
   - **`PlayerDataService._migrateForTest` 정합성 테스트**: 알 수 없는 스킨 키, 미보유·무기 불일치 장착 항목, 음수 `titleTickets` 정리 정상 통과.
   - **`GunMod` UI 텍스트 잘림 및 정렬 수정**: 좁은 오른쪽 목록(`236px`)에서 `UI.row`의 `96px` 우측 태그 때문에 `"바다 안개 소총"` 제목 폭이 `68px`로 줄어 잘리던 문제를 발견해 상태를 `subtitle`(`희귀 · 장착 중` / `보유` / `N 토큰`)로 통합(`164px` 확보), `[부착물 | 스킨]` 탭 우측 `2px` 어긋남(`rDelta=0`, `gap=4`) 수정 및 토큰 부족 시 버튼 문구(`토큰 부족 · N T`) 개선. 재측정 결과 `GunMod`(5종 총기, `1080×512`)·`Shop` 스킨 탭 모두 텍스트 잘림·오버플로우 **0건** 확인.
 
+- **실제 스크린샷 기반 UI/UX 추가 보완 (version 501)**:
+  - **`Shop` 스킨 탭 `crowbar` 영문 노출 버그 수정**: 기본 무기(`itemId = nil`)인 `crowbar`가 `UI.itemName`에서 영문 원문(`crowbar · 일반`)으로 표시되던 문제를 `Weapons.ById[skin.weapon].name` 우선 조회로 수정(`쇠지렛대 · 일반` / `대상 무기: 쇠지렛대`).
+  - **`Shop` 상세 패널 시각 미리보기 추가**: 총기 스킨은 3D `ViewportFrame` + 재질·색상 스와치 배지(`SkinPreview`), 근접 스킨은 색상 스와치·마감 재질 카드(`SkinPreviewCard`)를 추가하고 총기/근접별 안내 문구 분리.
+  - **`GunMod` 뷰포트 조명 및 좌측 목록 부제 개선**: 금속(`Metal`/`CorrodedMetal`/`DiamondPlate`) 스킨이 어둡지 않게 `ViewportFrame` 조명을 보강(`Ambient 195/195/200`, `LightDirection 0.85/-0.55/0.35`)하고, 스킨 장착 시 좌측 총기 부제를 `장착 {mounted}/{#slots} · {스킨명}`으로 압축해 최장 스킨명(`방파제 산화 소총`)에서도 잘림 0건 확인.
+
 ## 4. 저장 및 참고 사항
-- Roblox Cloud에 플레이스 저장 완료 (**version 500**; 실서버 반영을 위해서는 Studio에서 **Publish to Roblox** 필요).
+- Roblox Cloud에 플레이스 저장 완료 (**version 501**; 실서버 반영을 위해서는 Studio에서 **Publish to Roblox** 필요).
 - 향후 아티스트가 제작한 커스텀 PBR `SurfaceAppearance`를 `ReplicatedStorage.Assets.Skins`에 넣고 `WeaponSkins` 항목의 `surfaceAppearance`에 이름만 지정하면 코드 수정 없이 즉시 적용됩니다.
